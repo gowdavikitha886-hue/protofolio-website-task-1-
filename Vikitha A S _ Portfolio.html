@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vikitha A S | Portfolio</title>
+  <meta name="description" content="Portfolio of a computer science student: projects, skills and contact.">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Inline replacement for the Bootstrap classes this page uses */
+    *,::before,::after{box-sizing:border-box}
+    body{margin:0}
+    h1,h2,h3{margin-top:0;margin-bottom:.5rem}
+    p{margin-top:0;margin-bottom:1rem}
+    ul{list-style:none;margin:0;padding:0}
+    a{color:var(--cobalt)}
+    .container{width:100%;max-width:1140px;margin:0 auto;padding:0 16px}
+    .row{display:grid;gap:var(--g,1.5rem);grid-template-columns:1fr}
+    .g-4{--g:1.5rem}.g-5{--g:3rem}
+    @media(min-width:768px){.row.g-4{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:992px){.row.g-4{grid-template-columns:repeat(3,1fr)}.row.g-5{grid-template-columns:repeat(2,1fr)}#contact .row.g-5{grid-template-columns:5fr 7fr}}
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:1030;padding:calc(.5rem + env(safe-area-inset-top,0px)) 0 .5rem}
+    .navbar .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+    .navbar-brand{text-decoration:none;font-size:1.25rem}
+    .navbar-toggler{border:1px solid var(--line);background:none;border-radius:6px;padding:.3rem .6rem;cursor:pointer}
+    .navbar-toggler-icon{display:inline-block;width:1.4em;height:1.4em;vertical-align:middle;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='%2314213d' stroke-width='2.5' stroke-linecap='round' d='M4 8h22M4 15h22M4 22h22'/%3E%3C/svg%3E") center/100% no-repeat}
+    .navbar-collapse{flex-basis:100%}
+    .collapse:not(.show){display:none}
+    .navbar-nav{display:flex;flex-direction:column}
+    .nav-link{display:block;padding:.5rem 0;text-decoration:none}
+    @media(min-width:768px){.navbar-toggler{display:none}.navbar-collapse{display:flex!important;flex-basis:auto}.navbar-nav{flex-direction:row;gap:.75rem}.nav-link{padding:.5rem}}
+    .btn{display:inline-block;font:inherit;font-weight:600;line-height:1.5;text-align:center;text-decoration:none;cursor:pointer}
+    .form-label{display:inline-block;margin-bottom:.4rem}
+    .form-control{display:block;width:100%;font:inherit;background:#fff;color:var(--ink)}
+    .invalid-feedback{display:none;color:#c0392b;font-size:.875rem;margin-top:.25rem}
+    .mb-3:has(.is-invalid) .invalid-feedback{display:block}
+    .form-control.is-invalid{border-color:#c0392b}
+    .form-control.is-valid{border-color:#1fa971}
+    .alert{padding:1rem;border-radius:6px}
+    .alert-success{background:#d9f2e6;color:#0f5132;border:1px solid #b6e3cc}
+    .d-none{display:none!important}.d-flex{display:flex}.flex-wrap{flex-wrap:wrap}
+    .gap-2{gap:.5rem}.gap-3{gap:1rem}.justify-content-between{justify-content:space-between}
+    .ms-auto{margin-left:auto}.mt-4{margin-top:1.5rem}.mb-3{margin-bottom:1rem}.mb-0{margin-bottom:0}
+    .fw-bold{font-weight:700}.h5{font-size:1.25rem}.lead{font-size:1.25rem}.text-reset{color:inherit}
+    footer{padding-bottom:calc(2rem + env(safe-area-inset-bottom,0px))}
+  </style>
+  <style>
+    :root {
+      --ink: #14213d;
+      --paper: #eef2f6;
+      --surface: #ffffff;
+      --cobalt: #2b59ff;
+      --marigold: #ffb703;
+      --muted: #55627a;
+      --line: #cfd8e3;
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65;
+    }
+    h1, h2, h3, .navbar-brand { font-family: "Bricolage Grotesque", "IBM Plex Sans", sans-serif; letter-spacing: -0.02em; }
+    p { max-width: 62ch; }
+    a:focus-visible, button:focus-visible, .form-control:focus-visible {
+      outline: 3px solid var(--marigold); outline-offset: 2px;
+    }
+
+    /* Navbar */
+    .navbar { background: rgba(238, 242, 246, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .navbar-brand { font-weight: 800; color: var(--ink); }
+    .nav-link { color: var(--ink); font-weight: 500; }
+    .nav-link:hover, .nav-link.active { color: var(--cobalt); }
+
+    /* Buttons */
+    .btn-ink { background: var(--ink); color: #fff; border: 2px solid var(--ink); border-radius: 6px; padding: .7rem 1.4rem; font-weight: 600; }
+    .btn-ink:hover { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+    .btn-line { background: transparent; color: var(--ink); border: 2px solid var(--ink); border-radius: 6px; padding: .7rem 1.4rem; font-weight: 600; }
+    .btn-line:hover { background: var(--ink); color: #fff; }
+
+    /* Hero: graph-paper grid, the one memorable element */
+    .hero {
+      padding: 7rem 0 5rem;
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 36px 36px;
+      background-position: -1px -1px;
+    }
+    .hero h1 { font-size: clamp(2.6rem, 8vw, 5.6rem); font-weight: 800; line-height: 1.02; }
+    .hero .lead { font-size: 1.2rem; color: var(--muted); }
+    .marker { background: linear-gradient(transparent 62%, var(--marigold) 62%); padding: 0 .15em; }
+    .status {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+      padding: .3rem .9rem; font-size: .9rem; color: var(--muted);
+    }
+    .status::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: #1fa971; }
+
+    /* Sections */
+    section { padding: 5rem 0; }
+    .section-title { font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 700; margin-bottom: .5rem; }
+    .section-sub { color: var(--muted); margin-bottom: 2.5rem; }
+    .bg-white-band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+    .skill {
+      display: inline-block; background: var(--paper); border: 1px solid var(--line);
+      border-radius: 6px; padding: .3rem .8rem; margin: 0 .4rem .5rem 0; font-weight: 500; font-size: .95rem;
+    }
+
+    /* Project placeholders */
+    .project {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+      overflow: hidden; height: 100%; display: flex; flex-direction: column;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .project:hover { transform: translateY(-4px); border-color: var(--cobalt); }
+    .thumb {
+      aspect-ratio: 16 / 9; display: grid; place-items: center;
+      font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--ink);
+      border-bottom: 1px solid var(--line);
+    }
+    .t1 { background: #dfe7ff; } .t2 { background: #fff0c7; } .t3 { background: #d9f2e6; }
+    .project .body { padding: 1.25rem; display: flex; flex-direction: column; flex: 1; }
+    .project h3 { font-size: 1.3rem; font-weight: 700; }
+    .project p { color: var(--muted); font-size: .97rem; }
+    .project .links { margin-top: auto; }
+    .project .links a { color: var(--cobalt); font-weight: 600; text-decoration: none; margin-right: 1rem; }
+    .project .links a:hover { text-decoration: underline; }
+
+    /* Form */
+    .contact-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 2rem; }
+    .form-label { font-weight: 600; }
+    .form-control { border-radius: 6px; border: 1.5px solid var(--line); padding: .7rem .9rem; }
+    .form-control:focus { border-color: var(--cobalt); box-shadow: 0 0 0 .2rem rgba(43, 89, 255, .15); }
+    .char-count { font-size: .85rem; color: var(--muted); }
+
+    footer { padding: 2rem 0; color: var(--muted); font-size: .95rem; }
+
+    /* One page-load reveal on the hero only */
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    .hero .container > * { animation: rise .6s ease both; }
+    .hero .container > *:nth-child(2) { animation-delay: .08s; }
+    .hero .container > *:nth-child(3) { animation-delay: .16s; }
+    .hero .container > *:nth-child(4) { animation-delay: .24s; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero .container > * { animation: none; }
+      .project { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-md fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">Vikitha A S</a>
+      <button class="navbar-toggler" type="button" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Home -->
+    <header class="hero" id="home">
+      <div class="container">
+        <span class="status">Open to internships and collaborations</span>
+        <h1 class="mt-4">I build <span class="marker">useful software</span> for real people.</h1>
+        <p class="lead mt-4">Hi, I'm Vikitha A S, a computer science student studying AI and machine learning. I turn ideas into working web apps. Take a look at what I've built, or send me a message.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="#projects" class="btn btn-ink">See my projects</a>
+          <a href="#contact" class="btn btn-line">Contact me</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- About -->
+    <section id="about" class="bg-white-band">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-6">
+            <h2 class="section-title">About me</h2>
+            <p>I'm studying computer science with a focus on AI and machine learning, and I learn best by building. I work on web projects on my own and in teams.</p>
+          </div>
+          <div class="col-lg-6">
+            <h3 class="h5 fw-bold mb-3">Skills</h3>
+            <div>
+              <span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span>
+              <span class="skill">Bootstrap</span><span class="skill">Git &amp; GitHub</span><span class="skill">Python</span>
+              <span class="skill">React</span><span class="skill">SQL</span><span class="skill">Machine Learning</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects (placeholders) -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <p class="section-sub">Placeholders for now. Swap in your own titles, descriptions and links.</p>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <article class="project">
+              <div class="thumb t1" role="img" aria-label="Project 1 image placeholder">Project image</div>
+              <div class="body">
+                <h3>Project one</h3>
+                <p>A short description of the problem you solved and the tools you used.</p>
+                <div class="links"><a href="#">Live demo</a><a href="#">Source code</a></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="project">
+              <div class="thumb t2" role="img" aria-label="Project 2 image placeholder">Project image</div>
+              <div class="body">
+                <h3>Project two</h3>
+                <p>Explain what it does, who it helps, and what you learned building it.</p>
+                <div class="links"><a href="#">Live demo</a><a href="#">Source code</a></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="project">
+              <div class="thumb t3" role="img" aria-label="Project 3 image placeholder">Project image</div>
+              <div class="body">
+                <h3>Project three</h3>
+                <p>Mention if it was a team project and which part you were responsible for.</p>
+                <div class="links"><a href="#">Live demo</a><a href="#">Source code</a></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="bg-white-band">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <h2 class="section-title">Contact me</h2>
+            <p>Have a project, an internship or a question? Fill in the form and I'll reply by email.</p>
+            <p>Prefer email? Write to <a href="mailto:gowdavikitha886@gmail.com">gowdavikitha886@gmail.com</a>.</p>
+          </div>
+          <div class="col-lg-7">
+            <div class="contact-card">
+              <form id="contactForm" novalidate>
+                <div class="mb-3">
+                  <label for="name" class="form-label">Your name</label>
+                  <input type="text" class="form-control" id="name" name="name" autocomplete="name" required>
+                  <div class="invalid-feedback">Enter your name (at least 2 letters).</div>
+                </div>
+                <div class="mb-3">
+                  <label for="email" class="form-label">Email address</label>
+                  <input type="email" class="form-control" id="email" name="email" autocomplete="email" required>
+                  <div class="invalid-feedback">Enter a valid email, like name@example.com.</div>
+                </div>
+                <div class="mb-3">
+                  <label for="subject" class="form-label">Subject</label>
+                  <input type="text" class="form-control" id="subject" name="subject" required>
+                  <div class="invalid-feedback">Add a short subject (at least 3 characters).</div>
+                </div>
+                <div class="mb-3">
+                  <label for="message" class="form-label">Message</label>
+                  <textarea class="form-control" id="message" name="message" rows="5" maxlength="500" required></textarea>
+                  <div class="d-flex justify-content-between">
+                    <div class="invalid-feedback">Write at least 10 characters.</div>
+                    <span class="char-count ms-auto"><span id="count">0</span>/500</span>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-ink">Send message</button>
+                <div id="formStatus" class="alert alert-success mt-4 mb-0 d-none" role="status">
+                  Message sent. Thank you, I'll get back to you soon.
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span>&copy; <span id="year"></span> Vikitha A S</span>
+      <span><a href="#home" class="text-reset">Back to top</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const toggler = document.querySelector('.navbar-toggler');
+    const navMenu = document.getElementById('nav');
+    toggler.addEventListener('click', () => {
+      toggler.setAttribute('aria-expanded', navMenu.classList.toggle('show'));
+    });
+    navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navMenu.classList.remove('show');
+      toggler.setAttribute('aria-expanded', 'false');
+    }));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    const message = document.getElementById('message');
+    const count = document.getElementById('count');
+
+    // Each rule returns true when the field is valid
+    const rules = {
+      name:    v => v.trim().length >= 2,
+      email:   v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+      subject: v => v.trim().length >= 3,
+      message: v => v.trim().length >= 10
+    };
+
+    function check(field) {
+      const ok = rules[field.name](field.value);
+      field.classList.toggle('is-invalid', !ok);
+      field.classList.toggle('is-valid', ok);
+      return ok;
+    }
+
+    // Validate a field as soon as the user leaves it, then keep it live
+    Object.keys(rules).forEach(key => {
+      const field = form.elements[key];
+      field.addEventListener('blur', () => check(field));
+      field.addEventListener('input', () => {
+        if (field.classList.contains('is-invalid') || field.classList.contains('is-valid')) check(field);
+      });
+    });
+
+    message.addEventListener('input', () => { count.textContent = message.value.length; });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      status.classList.add('d-none');
+
+      const results = Object.keys(rules).map(key => check(form.elements[key]));
+      const firstBad = Object.keys(rules).find(key => !rules[key](form.elements[key].value));
+
+      if (firstBad) {
+        form.elements[firstBad].focus();
+        return;
+      }
+
+      // Static site: no server. To receive real emails, connect a service
+      // such as Formspree or EmailJS here instead of just showing a message.
+      form.reset();
+      form.querySelectorAll('.is-valid, .is-invalid').forEach(el => el.classList.remove('is-valid', 'is-invalid'));
+      count.textContent = '0';
+      status.classList.remove('d-none');
+    });
+  </script>
+</body>
+</html>
